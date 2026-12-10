@@ -39,3 +39,77 @@ Effort vs Value scoring of the Velocity backlog (AI, Senior PM prompt):
 - **Your "Now" lane: the 2 to 3 quick wins you will build first:** B6 Driver Alert Notifications and B4-lite (one-tap Mark Delivered + Start Route on a configurable home); B1 only if capacity allows.
 - **What you cut, and the "no" you are protecting the scope from:** Cut: B2, B7, B8, B9. The protected "no": any new buttons on the core driver flow.
 - **Prototype or roadmap screenshot link:** _(add your prototype or roadmap screenshot link)_
+
+## Roadmap
+All dates are proposed. 4-week pilot starting Mon 2026-12-14 with 3 accounts. Team: 2 engineers, 1 designer, 1 CS lead.
+
+### Pilot timeline
+
+```mermaid
+gantt
+    title Velocity 4-week pilot (proposed dates)
+    dateFormat YYYY-MM-DD
+    axisFormat %b %d
+    section Week 1
+    Design B4-lite and B6 (designer)        :w1d, 2026-12-14, 5d
+    Build starts (engineers)                :w1b, 2026-12-14, 5d
+    section Week 2
+    Build B4-lite and B6                    :w2b, 2026-12-21, 5d
+    Internal test and CS pilot prep         :w2t, 2026-12-21, 5d
+    Build complete                          :milestone, m1, 2026-12-25, 0d
+    section Week 3
+    Rollout account 1                       :w3a, 2026-12-28, 2d
+    Rollout account 2                       :w3b, 2026-12-30, 2d
+    Rollout account 3                       :w3c, 2027-01-01, 2d
+    Pilot live on all 3 accounts            :milestone, m2, 2027-01-01, 0d
+    section Week 4
+    Measure and readout                     :w4m, 2027-01-04, 5d
+    Scale, pivot or kill decision           :milestone, m3, 2027-01-08, 0d
+```
+
+| Milestone | Proposed date |
+|-----------|---------------|
+| Kickoff, design and build start | Mon 2026-12-14 |
+| Build complete, internal test done | Fri 2026-12-25 |
+| Pilot live on all 3 accounts | Fri 2027-01-01 |
+| Readout and scale / pivot / kill decision | Fri 2027-01-08 |
+
+### Now / Next / Later
+
+| Lane | Feature | ID | Owner role | Target delivery (proposed) | Linked metric |
+|------|---------|----|------------|----------------------------|---------------|
+| Now | Driver Alert Notifications | B6 | Engineers | 2026-12-25 | Reassignment lag (BUG-2044); guardrail: crash-free sessions |
+| Now | One-Tap Mark Delivered (B4-lite) | B4-lite | Designer + engineers | 2026-12-25 | % of stops marked delivered in-app with one tap |
+| Next | One-Click Compliance Checklist | B1 | Engineers | After pilot readout | Only if it sits on the core flow |
+| Next | In-App Coordinator Training | B10 | CS lead | After pilot readout | Onboarding time (UXR-08, BUG-2090) |
+| Next | Offline cache, crash fix, photo upload retry queue (backlog gap, to be added) | BUG-2050, BUG-2031, BUG-2061 | Engineers | After pilot readout | Guardrail: crash-free sessions, upload success rate |
+| Later / Cut | Smart Daily Report Auto-Fill | B2 | n/a | n/a | No interview asks for it; adds a screen |
+| Later / Cut | Shift Handoff Wizard | B3 | n/a | n/a | Dispatcher convenience, no link to Mark Delivered |
+| Later / Cut | Step Progress Indicator | B5 | n/a | n/a | Adds UI to a flow we want to shorten |
+| Later / Cut | Contextual AI ETA Display | B7 | n/a | n/a | 11% adoption; drivers override optimization |
+| Later / Cut | Fleet Analytics Manager View | B8 | n/a | n/a | Reporting already loved, not the churn driver |
+| Later / Cut | Compliance Audit Trail Export | B9 | n/a | n/a | Zero frontline pull |
+
+### Priority quadrant
+
+```mermaid
+quadrantChart
+    title Value vs Effort (AI scores)
+    x-axis Low effort --> High effort
+    y-axis Low value --> High value
+    quadrant-1 Major Projects
+    quadrant-2 Quick Wins
+    quadrant-3 Fill-Ins
+    quadrant-4 Time Sinkers
+    B6: [0.30, 0.90]
+    B4-lite: [0.50, 0.90]
+    B4: [0.80, 0.90]
+    B10: [0.30, 0.50]
+    B1: [0.50, 0.50]
+    B9: [0.30, 0.10]
+    B5: [0.10, 0.30]
+    B3: [0.50, 0.30]
+    B2: [0.80, 0.30]
+    B7: [0.50, 0.10]
+    B8: [0.80, 0.10]
+```
