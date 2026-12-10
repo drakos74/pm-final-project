@@ -54,14 +54,14 @@ gantt
     Design B4-lite and B6 (designer)        :w1d, 2026-12-14, 5d
     Build starts (engineers)                :w1b, 2026-12-14, 5d
     section Week 2
-    Build B4-lite and B6                    :w2b, 2026-12-21, 5d
-    Internal test and CS pilot prep         :w2t, 2026-12-21, 5d
-    Build complete                          :milestone, m1, 2026-12-25, 0d
+    Build B4-lite and B6                    :w2b, 2026-12-21, 3d
+    Internal test and CS pilot prep         :w2t, 2026-12-21, 3d
+    Build complete                          :milestone, m1, 2026-12-23, 0d
     section Week 3
     Rollout account 1                       :w3a, 2026-12-28, 2d
     Rollout account 2                       :w3b, 2026-12-30, 2d
-    Rollout account 3                       :w3c, 2027-01-01, 2d
-    Pilot live on all 3 accounts            :milestone, m2, 2027-01-01, 0d
+    Rollout account 3                       :w3c, 2027-01-04, 1d
+    Pilot live on all 3 accounts            :milestone, m2, 2027-01-04, 0d
     section Week 4
     Measure and readout                     :w4m, 2027-01-04, 5d
     Scale, pivot or kill decision           :milestone, m3, 2027-01-08, 0d
@@ -70,16 +70,16 @@ gantt
 | Milestone | Proposed date |
 |-----------|---------------|
 | Kickoff, design and build start | Mon 2026-12-14 |
-| Build complete, internal test done | Fri 2026-12-25 |
-| Pilot live on all 3 accounts | Fri 2027-01-01 |
+| Build complete, internal test done | Wed 2026-12-23 |
+| Pilot live on all 3 accounts | Mon 2027-01-04 |
 | Readout and scale / pivot / kill decision | Fri 2027-01-08 |
 
 ### Now / Next / Later
 
 | Lane | Feature | ID | Owner role | Target delivery (proposed) | Linked metric |
 |------|---------|----|------------|----------------------------|---------------|
-| Now | Driver Alert Notifications | B6 | Engineers | 2026-12-25 | Reassignment lag (BUG-2044); guardrail: crash-free sessions |
-| Now | One-Tap Mark Delivered (B4-lite) | B4-lite | Designer + engineers | 2026-12-25 | % of stops marked delivered in-app with one tap |
+| Now | Driver Alert Notifications | B6 | Engineers | 2026-12-23 | Reassignment lag (BUG-2044); guardrail: crash-free sessions |
+| Now | One-Tap Mark Delivered (B4-lite) | B4-lite | Designer + engineers | 2026-12-23 | % of stops marked delivered in-app with one tap |
 | Next | One-Click Compliance Checklist | B1 | Engineers | After pilot readout | Only if it sits on the core flow |
 | Next | In-App Coordinator Training | B10 | CS lead | After pilot readout | Onboarding time (UXR-08, BUG-2090) |
 | Next | Offline cache, crash fix, photo upload retry queue (backlog gap, to be added) | BUG-2050, BUG-2031, BUG-2061 | Engineers | After pilot readout | Guardrail: crash-free sessions, upload success rate |

@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RouteLogic Velocity Roadmap</title>
+<style>
+  :root {
+    --bg: #f5f7fb; --card: #fff; --ink: #1c2434; --muted: #64708a; --line: #e2e7f0;
+    --brand: #2457e6; --now: #16a36a; --next: #e69b16; --later: #8a94a8; --cut: #d6453d;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.45; }
+  header { background: linear-gradient(120deg, #14264f, var(--brand)); color: #fff; padding: 40px 24px 32px; }
+  header .wrap, main { max-width: 1120px; margin: 0 auto; }
+  header h1 { margin: 0 0 6px; font-size: 32px; }
+  header p { margin: 0; opacity: .85; }
+  main { padding: 24px; }
+  section { margin-bottom: 36px; }
+  h2 { font-size: 20px; margin: 0 0 4px; }
+  .sub { color: var(--muted); font-size: 13px; margin: 0 0 14px; }
+  .grid { display: grid; gap: 14px; }
+  .anchors { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px; box-shadow: 0 1px 2px rgba(20,38,79,.04); }
+  .card .label { font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--brand); font-weight: 700; margin-bottom: 6px; }
+  .card p { margin: 0; font-size: 14px; }
+  .note { font-size: 13px; color: var(--muted); margin-top: 12px; }
+
+  .gantt { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px; overflow-x: auto; }
+  .g-inner { min-width: 860px; }
+  .g-row { display: grid; grid-template-columns: 250px 1fr; align-items: center; min-height: 34px; border-top: 1px solid var(--line); }
+  .g-row.head { border-top: 0; min-height: 28px; }
+  .g-label { font-size: 13px; padding-right: 10px; }
+  .g-label.sec { font-weight: 700; color: var(--brand); }
+  .g-track { position: relative; height: 34px; background-image: linear-gradient(to right, var(--line) 1px, transparent 1px); }
+  .g-weeks { position: relative; height: 28px; }
+  .g-week { position: absolute; top: 0; bottom: 0; font-size: 12px; font-weight: 600; color: var(--muted); border-left: 1px solid var(--line); padding-left: 6px; display: flex; align-items: center; }
+  .bar { position: absolute; top: 7px; height: 20px; border-radius: 6px; background: var(--brand); color: #fff; font-size: 11px; padding: 0 6px; display: flex; align-items: center; white-space: nowrap; overflow: hidden; }
+  .bar.design { background: #7a5af8; }
+  .bar.build { background: var(--brand); }
+  .bar.test { background: var(--next); }
+  .bar.roll { background: var(--now); }
+  .bar.measure { background: #0e8aa6; }
+  .ms { position: absolute; top: 9px; width: 16px; height: 16px; background: var(--cut); transform: translateX(-8px) rotate(45deg); border-radius: 2px; }
+  .ms-label { position: absolute; top: 8px; font-size: 11px; font-weight: 600; white-space: nowrap; }
+  .legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 12px; color: var(--muted); margin-top: 10px; }
+  .legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; vertical-align: -2px; margin-right: 5px; }
+  table.ms-table { border-collapse: collapse; margin-top: 14px; font-size: 13px; }
+  table.ms-table td, table.ms-table th { border: 1px solid var(--line); padding: 6px 12px; text-align: left; background: var(--card); }
+  table.ms-table th { background: #eef2fa; }
+
+  .nnl { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); align-items: start; }
+  .col h3 { margin: 0 0 10px; font-size: 14px; text-transform: uppercase; letter-spacing: .06em; display: flex; align-items: center; gap: 8px; }
+  .col h3 span { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+  .feat { background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--c); border-radius: 10px; padding: 12px 14px; margin-bottom: 10px; }
+  .feat .top { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
+  .feat b { font-size: 14px; }
+  .feat .id { font-size: 11px; font-weight: 700; color: #fff; background: var(--c); padding: 2px 7px; border-radius: 99px; white-space: nowrap; }
+  .feat dl { margin: 8px 0 0; display: grid; grid-template-columns: 70px 1fr; gap: 3px 8px; font-size: 12px; }
+  .feat dt { color: var(--muted); }
+  .feat dd { margin: 0; }
+
+  .quad-wrap { display: grid; grid-template-columns: 28px 1fr; gap: 6px; max-width: 760px; }
+  .y-axis { writing-mode: vertical-rl; transform: rotate(180deg); text-align: center; font-size: 12px; color: var(--muted); }
+  .quad { position: relative; height: 460px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+  .q { position: absolute; width: 50%; height: 50%; font-size: 12px; font-weight: 700; padding: 8px 10px; color: var(--muted); }
+  .q.tl { left: 0; top: 0; background: rgba(22,163,106,.07); }
+  .q.tr { left: 50%; top: 0; background: rgba(36,87,230,.06); }
+  .q.bl { left: 0; top: 50%; background: rgba(138,148,168,.07); }
+  .q.br { left: 50%; top: 50%; background: rgba(214,69,61,.06); }
+  .dot { position: absolute; transform: translate(-50%, 50%); background: var(--brand); color: #fff; font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 99px; box-shadow: 0 1px 3px rgba(0,0,0,.2); cursor: default; white-space: nowrap; }
+  .dot.now { background: var(--now); }
+  .dot.cut { background: var(--cut); }
+  .dot.next { background: var(--next); }
+  .x-axis { grid-column: 2; text-align: center; font-size: 12px; color: var(--muted); }
+
+  .cut-list { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+  .cut-list .card { border-left: 4px solid var(--cut); }
+  .cut-list b { font-size: 14px; }
+  footer { text-align: center; color: var(--muted); font-size: 12px; padding: 0 0 32px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>RouteLogic Velocity Roadmap</h1>
+    <p>4-week pilot starting Mon 2026-12-14 &middot; 3 accounts &middot; 2 engineers + 1 designer + 1 CS lead &middot; all dates are proposed</p>
+  </div>
+</header>
+<main>
+
+<section>
+  <h2>Strategic anchors</h2>
+  <p class="sub">Who we are solving for and how we will know it worked.</p>
+  <div class="grid anchors">
+    <div class="card"><div class="label">Persona</div><p>Diego, frontline delivery driver.</p></div>
+    <div class="card"><div class="label">Primary success metric</div><p>% of stops marked delivered in-app with one tap, without a follow-up text to the dispatcher. Target: cut Mark Delivered from 3 taps to 1.</p></div>
+    <div class="card"><div class="label">Moment of misery</div><p>3 taps across 3 screens to Mark Delivered (BUG-2055), so Diego texts his dispatcher instead (UXR-01).</p></div>
+    <div class="card"><div class="label">Guardrail metric</div><p>Crash-free route sessions and proof-of-delivery upload success rate must not drop (BUG-2031, BUG-2061).</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>Pilot timeline</h2>
+  <p class="sub">Proposed dates, 14 Dec 2026 to 8 Jan 2027.</p>
+  <div class="gantt"><div class="g-inner" id="gantt"></div>
+    <div class="legend">
+      <span><i style="background:#7a5af8"></i>Design</span>
+      <span><i style="background:var(--brand)"></i>Build</span>
+      <span><i style="background:var(--next)"></i>Test / prep</span>
+      <span><i style="background:var(--now)"></i>Rollout</span>
+      <span><i style="background:#0e8aa6"></i>Measure</span>
+      <span><i style="background:var(--cut);transform:rotate(45deg)"></i>Milestone</span>
+    </div>
+  </div>
+  <table class="ms-table">
+    <tr><th>Milestone</th><th>Proposed date</th></tr>
+    <tr><td>Kickoff, design and build start</td><td>Mon 2026-12-14</td></tr>
+    <tr><td>Build complete, internal test done</td><td>Wed 2026-12-23</td></tr>
+    <tr><td>Pilot live on all 3 accounts</td><td>Mon 2027-01-04</td></tr>
+    <tr><td>Readout and scale / pivot / kill decision</td><td>Fri 2027-01-08</td></tr>
+  </table>
+</section>
+
+<section>
+  <h2>Now / Next / Later</h2>
+  <p class="sub">Target delivery dates are proposed.</p>
+  <div class="grid nnl" id="nnl"></div>
+</section>
+
+<section>
+  <h2>Value vs Effort</h2>
+  <p class="sub">AI scores, 1 to 5. High value = 4-5, low effort = 1-3. B4-lite is the descoped version of B4.</p>
+  <div class="quad-wrap">
+    <div class="y-axis">Value (low &rarr; high)</div>
+    <div class="quad" id="quad">
+      <div class="q tl">Quick Wins</div><div class="q tr">Major Projects</div>
+      <div class="q bl">Fill-Ins</div><div class="q br">Time Sinkers</div>
+    </div>
+    <div class="x-axis">Effort (low &rarr; high)</div>
+  </div>
+</section>
+
+<section>
+  <h2>Cut / Later</h2>
+  <p class="sub">The protected "no": any new buttons on the core driver flow.</p>
+  <div class="grid cut-list" id="cuts"></div>
+</section>
+
+</main>
+<footer>Source: 04-roadmap/roadmap-prd-prototype.md</footer>
+
+<script>
+(function () {
+  var DAY = 86400000;
+  var start = Date.UTC(2026, 11, 14);
+  var end = Date.UTC(2027, 0, 9);
+  var total = (end - start) / DAY;
+  function d(y, m, day) { return (Date.UTC(y, m - 1, day) - start) / DAY; }
+  function pct(n) { return (n / total * 100) + '%'; }
+
+  var rows = [
+    { sec: 'Week 1 (14-18 Dec)' },
+    { label: 'Design B4-lite and B6 (designer)', cls: 'design', s: d(2026,12,14), n: 5 },
+    { label: 'Build starts (engineers)', cls: 'build', s: d(2026,12,14), n: 5 },
+    { sec: 'Week 2 (21-23 Dec)' },
+    { label: 'Build B4-lite and B6', cls: 'build', s: d(2026,12,21), n: 3 },
+    { label: 'Internal test and CS pilot prep', cls: 'test', s: d(2026,12,21), n: 3 },
+    { label: 'Build complete', ms: d(2026,12,23) + 1, text: 'Wed 23 Dec' },
+    { sec: 'Week 3 (28 Dec - 4 Jan)' },
+    { label: 'Rollout account 1', cls: 'roll', s: d(2026,12,28), n: 2 },
+    { label: 'Rollout account 2', cls: 'roll', s: d(2026,12,30), n: 2 },
+    { label: 'Rollout account 3', cls: 'roll', s: d(2027,1,4), n: 1 },
+    { label: 'Pilot live on all 3 accounts', ms: d(2027,1,4), text: 'Mon 4 Jan' },
+    { sec: 'Week 4 (4-8 Jan)' },
+    { label: 'Measure and readout', cls: 'measure', s: d(2027,1,4), n: 5 },
+    { label: 'Scale, pivot or kill decision', ms: d(2027,1,8) + 1, text: 'Fri 8 Jan', right: true }
+  ];
+
+  var g = document.getElementById('gantt');
+  var head = '<div class="g-row head"><div class="g-label"></div><div class="g-weeks">';
+  [['W1', d(2026,12,14), 7], ['W2', d(2026,12,21), 7], ['W3', d(2026,12,28), 7], ['W4', d(2027,1,4), 5]].forEach(function (w) {
+    head += '<div class="g-week" style="left:' + pct(w[1]) + ';width:' + pct(w[2]) + '">' + w[0] + '</div>';
+  });
+  head += '</div></div>';
+  var html = head;
+  rows.forEach(function (r) {
+    if (r.sec) {
+      html += '<div class="g-row"><div class="g-label sec">' + r.sec + '</div><div class="g-track"></div></div>';
+    } else if (r.ms !== undefined) {
+      var side = r.right ? 'right:' + pct(total - r.ms + 0.4) : 'left:' + pct(r.ms + 0.4);
+      html += '<div class="g-row"><div class="g-label">' + r.label + '</div><div class="g-track"><div class="ms" style="left:' + pct(r.ms) + '"></div><div class="ms-label" style="' + side + '">' + r.text + '</div></div></div>';
+    } else {
+      html += '<div class="g-row"><div class="g-label">' + r.label + '</div><div class="g-track"><div class="bar ' + r.cls + '" style="left:' + pct(r.s) + ';width:' + pct(r.n) + '"></div></div></div>';
+    }
+  });
+  g.innerHTML = html;
+
+  var feats = {
+    Now: { c: 'var(--now)', items: [
+      ['Driver Alert Notifications', 'B6', 'Engineers', '2026-12-23', 'Reassignment lag (BUG-2044); guardrail: crash-free sessions'],
+      ['One-Tap Mark Delivered (B4-lite)', 'B4-lite', 'Designer + engineers', '2026-12-23', '% of stops marked delivered in-app with one tap']
+    ]},
+    Next: { c: 'var(--next)', items: [
+      ['One-Click Compliance Checklist', 'B1', 'Engineers', 'After pilot readout', 'Only if it sits on the core flow'],
+      ['In-App Coordinator Training', 'B10', 'CS lead', 'After pilot readout', 'Onboarding time (UXR-08, BUG-2090)'],
+      ['Offline cache, crash fix, photo upload retry queue (backlog gap, to be added)', 'BUG-2050, BUG-2031, BUG-2061', 'Engineers', 'After pilot readout', 'Guardrail: crash-free sessions, upload success rate']
+    ]},
+    Later: { c: 'var(--later)', items: [
+      ['See Cut / Later below', 'B2, B3, B5, B7, B8, B9', 'n/a', 'n/a', 'Not supported by the research']
+    ]}
+  };
+  var n = '';
+  Object.keys(feats).forEach(function (k) {
+    var f = feats[k];
+    n += '<div class="col"><h3><span style="background:' + f.c + '"></span>' + k + '</h3>';
+    f.items.forEach(function (i) {
+      n += '<div class="feat" style="--c:' + f.c + '"><div class="top"><b>' + i[0] + '</b><span class="id">' + i[1] + '</span></div><dl><dt>Owner</dt><dd>' + i[2] + '</dd><dt>Target</dt><dd>' + i[3] + '</dd><dt>Metric</dt><dd>' + i[4] + '</dd></dl></div>';
+    });
+    n += '</div>';
+  });
+  document.getElementById('nnl').innerHTML = n;
+
+  // [id, value, effort, lane]
+  var pts = [
+    ['B1',3,3,'next'], ['B2',2,4,'cut'], ['B3',2,3,'cut'], ['B4',5,4,''], ['B4-lite',5,3,'now'],
+    ['B5',2,1,'cut'], ['B6',5,2,'now'], ['B7',1,3,'cut'], ['B8',1,4,'cut'], ['B9',1,2,'cut'], ['B10',3,2,'next']
+  ];
+  var q = document.getElementById('quad');
+  pts.forEach(function (p) {
+    var el = document.createElement('div');
+    el.className = 'dot ' + p[3];
+    el.textContent = p[0];
+    el.title = p[0] + ': value ' + p[1] + ', effort ' + p[2];
+    el.style.left = ((p[2] - 0.5) / 4) * 100 + '%';
+    el.style.bottom = ((p[1] - 0.5) / 5 * 100) + '%';
+    q.appendChild(el);
+  });
+
+  var cuts = [
+    ['B2', 'Smart Daily Report Auto-Fill', 'No interview asks for it; adds a screen.'],
+    ['B3', 'Shift Handoff Wizard', 'Dispatcher convenience, no link to Mark Delivered.'],
+    ['B5', 'Step Progress Indicator', 'Adds UI to a flow we want to shorten.'],
+    ['B7', 'Contextual AI ETA Display', '11% adoption; drivers override optimization.'],
+    ['B8', 'Fleet Analytics Manager View', 'Reporting already loved, not the churn driver.'],
+    ['B9', 'Compliance Audit Trail Export', 'Zero frontline pull.']
+  ];
+  document.getElementById('cuts').innerHTML = cuts.map(function (c) {
+    return '<div class="card"><b>' + c[0] + ' &middot; ' + c[1] + '</b><p>' + c[2] + '</p></div>';
+  }).join('');
+})();
+</script>
+</body>
+</html>
