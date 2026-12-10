@@ -92,6 +92,15 @@ Marking a stop delivered takes 3 taps across 3 screens (BUG-2055), at a doorstep
 - **Long stop lists:** behaviour must hold with 40+ stops, where the app currently crashes (BUG-2031); the feature must not make this worse.
 - **Sync conflict:** a stop reassigned by the dispatcher while Diego is offline **(assumption: needs a defined rule, see open questions)**.
 
+### Gaps found while prototyping (added to the PRD)
+
+Prototype: [prototype/index.html](prototype/index.html).
+
+- **Pinned Mark Delivered needs a defined state before the route starts.** It is disabled until Start Route is tapped, and once the route is started the pinned Start Route is spent. Decision: Start Route is swapped for the route progress after starting **(assumption)**.
+- **Undo must behave differently by sync state.** Undoing a queued (offline) delivery just cancels it in the queue. Undoing an already synced delivery needs a reversal to the server and a dispatcher-visible correction. Decision: the undo window is 5 seconds, and syncing waits until it closes **(assumption)**.
+- **A duplicate tap must never skip a stop.** A fast double tap should complete only the current stop; the second tap acts on the next stop only if it is a separate deliberate tap, so the undo toast must make the last completed stop obvious.
+- **The undo toast must not cover the next stop card.** It overlaps the bottom of the list on small phones.
+
 ## 9. Out of scope
 
 See Won't Have (W1-W5). In particular: photo capture and upload retry (BUG-2061), push alerts (B6), analytics/ETA/reports, route optimization and GPS drift.

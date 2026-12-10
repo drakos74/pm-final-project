@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RouteLogic: One-Tap Mark Delivered (prototype)</title>
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body { margin: 0; background: #dfe4ee; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: #1c2434; display: flex; justify-content: center; min-height: 100vh; }
+  .phone { width: 390px; height: 800px; margin: 16px 0; background: #f5f7fb; border-radius: 28px; border: 8px solid #14264f; overflow: hidden; display: flex; flex-direction: column; position: relative; box-shadow: 0 12px 40px rgba(20,38,79,.3); }
+  @media (max-width: 420px) { .phone { width: 100vw; height: 100vh; margin: 0; border: 0; border-radius: 0; } }
+  .topbar { background: #14264f; color: #fff; padding: 12px 14px 10px; }
+  .topbar h1 { margin: 0; font-size: 16px; }
+  .topbar .sub { font-size: 12px; opacity: .8; }
+  .controls { display: flex; gap: 8px; padding: 8px 14px; background: #fff; border-bottom: 1px solid #e2e7f0; font-size: 12px; align-items: center; flex-wrap: wrap; }
+  .toggle { display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border: 1px solid #cfd6e4; border-radius: 99px; background: #fff; cursor: pointer; font-size: 12px; color: #1c2434; }
+  .toggle .dot { width: 10px; height: 10px; border-radius: 50%; background: #16a36a; }
+  .toggle.on { background: #fff4e0; border-color: #e69b16; }
+  .toggle.on .dot { background: #e69b16; }
+  .toggle.legacy.on { background: #fde8e6; border-color: #d6453d; }
+  .toggle.legacy.on .dot { background: #d6453d; }
+  .counter { margin-left: auto; text-align: right; font-size: 11px; color: #64708a; line-height: 1.3; }
+  .counter b { font-size: 15px; color: #1c2434; }
+  .status { padding: 6px 14px; font-size: 12px; font-weight: 600; display: none; }
+  .status.offline { display: block; background: #fff4e0; color: #8a5a00; }
+  .status.online-q { display: block; background: #e3f6ee; color: #0b6b44; }
+  .body { flex: 1; overflow-y: auto; padding: 12px 14px 90px; }
+  .pins { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+  .pin { border: 0; border-radius: 14px; padding: 16px 10px; font-size: 15px; font-weight: 700; color: #fff; cursor: pointer; min-height: 72px; }
+  .pin.start { background: #2457e6; }
+  .pin.deliver { background: #16a36a; }
+  .pin:disabled { background: #b9c1d2; cursor: not-allowed; }
+  .card { background: #fff; border: 1px solid #e2e7f0; border-radius: 14px; padding: 14px; margin-bottom: 12px; }
+  .card .lbl { font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: #2457e6; font-weight: 700; }
+  .card h2 { margin: 4px 0 2px; font-size: 18px; }
+  .card p { margin: 0; font-size: 13px; color: #64708a; }
+  .card .deliver-btn { margin-top: 12px; width: 100%; border: 0; border-radius: 12px; background: #16a36a; color: #fff; font-size: 17px; font-weight: 700; padding: 18px; cursor: pointer; }
+  .done-all { text-align: center; padding: 18px; font-weight: 700; color: #0b6b44; }
+  h3 { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: #64708a; margin: 16px 0 8px; }
+  .stop { display: flex; align-items: center; gap: 10px; background: #fff; border: 1px solid #e2e7f0; border-radius: 10px; padding: 9px 12px; margin-bottom: 6px; font-size: 13px; }
+  .stop .n { width: 26px; height: 26px; border-radius: 50%; background: #eef2fa; font-weight: 700; display: flex; align-items: center; justify-content: center; font-size: 12px; flex: none; }
+  .stop .t { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .badge { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 99px; flex: none; }
+  .badge.delivered { background: #e3f6ee; color: #0b6b44; }
+  .badge.pending { background: #fff4e0; color: #8a5a00; }
+  .badge.next { background: #e8eefc; color: #2457e6; }
+  .stop.is-done { opacity: .6; }
+  .toast { position: absolute; left: 12px; right: 12px; bottom: 14px; background: #1c2434; color: #fff; border-radius: 12px; padding: 12px 14px; display: none; align-items: center; justify-content: space-between; font-size: 14px; z-index: 5; }
+  .toast.show { display: flex; }
+  .toast button { background: transparent; color: #7fb0ff; border: 0; font-weight: 700; font-size: 14px; cursor: pointer; padding: 4px 8px; }
+  .legacy-screen { position: absolute; inset: 0; background: #f5f7fb; z-index: 8; display: none; flex-direction: column; }
+  .legacy-screen.show { display: flex; }
+  .legacy-screen .hdr { background: #14264f; color: #fff; padding: 14px; font-weight: 700; }
+  .legacy-screen .content { padding: 16px; flex: 1; font-size: 14px; }
+  .legacy-screen .content button { margin-top: 18px; width: 100%; border: 0; border-radius: 12px; background: #2457e6; color: #fff; font-size: 16px; font-weight: 700; padding: 16px; cursor: pointer; }
+  .legacy-screen .content .cancel { background: transparent; color: #64708a; margin-top: 6px; font-size: 13px; padding: 8px; }
+  .hint { font-size: 12px; color: #64708a; margin: 4px 0 10px; }
+</style>
+</head>
+<body>
+<div class="phone" id="phone">
+  <div class="topbar">
+    <h1>RouteLogic</h1>
+    <div class="sub" id="routeSub">Route not started</div>
+  </div>
+  <div class="controls">
+    <button class="toggle" id="offBtn" type="button"><span class="dot"></span><span id="offTxt">Online</span></button>
+    <button class="toggle legacy" id="legBtn" type="button"><span class="dot"></span><span id="legTxt">New flow</span></button>
+    <div class="counter">Taps last delivery: <b id="lastTaps">-</b><br>Avg: <span id="avgTaps">-</span> (legacy: 3)</div>
+  </div>
+  <div class="status" id="status"></div>
+  <div class="body" id="body">
+    <div class="pins">
+      <button class="pin start" id="startBtn" type="button">Start Route</button>
+      <button class="pin deliver" id="pinDeliver" type="button" disabled>Mark Delivered</button>
+    </div>
+    <div id="current"></div>
+    <h3>Stops (<span id="doneCount">0</span>/<span id="totalCount">0</span> delivered)</h3>
+    <div id="list"></div>
+  </div>
+  <div class="toast" id="toast"><span id="toastMsg"></span><button id="undoBtn" type="button">Undo</button></div>
+
+  <div class="legacy-screen" id="leg1"><div class="hdr">Stop details (screen 2 of 3)</div><div class="content"><div id="leg1t"></div><button id="leg1b" type="button">Continue</button><button class="cancel" data-cancel type="button">Cancel</button></div></div>
+  <div class="legacy-screen" id="leg2"><div class="hdr">Confirm delivery (screen 3 of 3)</div><div class="content"><p>Mark this stop as delivered?</p><button id="leg2b" type="button">Confirm delivered</button><button class="cancel" data-cancel type="button">Cancel</button></div></div>
+</div>
+
+<script>
+(function () {
+  var STREETS = ['Oak St', 'Harbour Rd', 'Mill Lane', 'King Ave', 'Station Way', 'Park Row', 'Elm Close', 'Bridge St'];
+  var stops = [];
+  for (var i = 0; i < 45; i++) {
+    stops.push({ id: i + 1, addr: (10 + i * 3) + ' ' + STREETS[i % STREETS.length], state: 'todo' });
+  }
+  // state: todo | delivered | pending (delivered locally, waiting to sync)
+  var started = false, offline = false, legacy = false;
+  var taps = 0, history = [];
+  var lastUndo = null, toastTimer = null;
+
+  function $(id) { return document.getElementById(id); }
+  function active() { for (var i = 0; i < stops.length; i++) if (stops[i].state === 'todo') return stops[i]; return null; }
+  function count(s) { return stops.filter(function (x) { return x.state === s; }).length; }
+
+  function render() {
+    var a = active();
+    $('routeSub').textContent = started ? 'Route in progress, ' + stops.length + ' stops' : 'Route not started';
+    $('startBtn').disabled = started;
+    $('startBtn').textContent = started ? 'Route started' : 'Start Route';
+    $('pinDeliver').disabled = !started || !a;
+    $('doneCount').textContent = count('delivered') + count('pending');
+    $('totalCount').textContent = stops.length;
+    $('offTxt').textContent = offline ? 'Offline' : 'Online';
+    $('offBtn').className = 'toggle' + (offline ? ' on' : '');
+    $('legTxt').textContent = legacy ? 'Legacy flow' : 'New flow';
+    $('legBtn').className = 'toggle legacy' + (legacy ? ' on' : '');
+
+    var pend = count('pending'), st = $('status');
+    if (offline) { st.className = 'status offline'; st.textContent = 'No signal. Deliveries are saved on this phone' + (pend ? ' (' + pend + ' queued, will sync)' : '') + '.'; }
+    else if (pend) { st.className = 'status online-q'; st.textContent = 'Syncing ' + pend + ' queued...'; }
+    else { st.className = 'status'; st.textContent = ''; }
+
+    var cur = $('current');
+    if (!started) {
+      cur.innerHTML = '<div class="card"><div class="lbl">Ready</div><p class="hint">Tap Start Route to begin.</p></div>';
+    } else if (!a) {
+      cur.innerHTML = '<div class="card done-all">All stops delivered' + (pend ? ' (waiting to sync)' : '') + '</div>';
+    } else {
+      cur.innerHTML = '<div class="card"><div class="lbl">Current stop #' + a.id + '</div><h2>' + a.addr + '</h2><p>Stop ' + a.id + ' of ' + stops.length + '</p><button class="deliver-btn" id="cardDeliver" type="button">Mark Delivered</button></div>';
+      $('cardDeliver').onclick = function () { onDeliverTap(); };
+    }
+
+    var html = '';
+    stops.forEach(function (s) {
+      var badge = s.state === 'delivered' ? '<span class="badge delivered">Delivered</span>'
+        : s.state === 'pending' ? '<span class="badge pending">Queued, will sync</span>'
+        : (a && s.id === a.id ? '<span class="badge next">Current</span>' : '');
+      html += '<div class="stop' + (s.state !== 'todo' ? ' is-done' : '') + '"><div class="n">' + s.id + '</div><div class="t">' + s.addr + '</div>' + badge + '</div>';
+    });
+    $('list').innerHTML = html;
+    var avg = history.length ? (history.reduce(function (x, y) { return x + y; }, 0) / history.length).toFixed(1) : '-';
+    $('avgTaps').textContent = avg;
+    $('lastTaps').textContent = history.length ? history[history.length - 1] : '-';
+  }
+
+  function toast(msg) {
+    $('toastMsg').textContent = msg;
+    $('toast').className = 'toast show';
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { $('toast').className = 'toast'; lastUndo = null; }, 5000);
+  }
+
+  function complete(stop) {
+    stop.state = offline ? 'pending' : 'delivered';
+    history.push(taps);
+    lastUndo = stop;
+    toast('Stop #' + stop.id + ' delivered' + (offline ? ' (queued, will sync)' : ''));
+    taps = 0;
+    render();
+  }
+
+  function onDeliverTap() {
+    if (!started) return;
+    var a = active();
+    if (!a) return;
+    taps++;
+    if (legacy) { $('leg1t').innerHTML = '<b>Stop #' + a.id + '</b><br>' + a.addr; show('leg1'); return; }
+    complete(a);
+  }
+
+  function show(id) { ['leg1', 'leg2'].forEach(function (x) { $(x).className = 'legacy-screen' + (x === id ? ' show' : ''); }); }
+  $('leg1b').onclick = function () { taps++; show('leg2'); };
+  $('leg2b').onclick = function () { taps++; show(''); var a = active(); if (a) complete(a); };
+  Array.prototype.forEach.call(document.querySelectorAll('[data-cancel]'), function (b) { b.onclick = function () { taps = 0; show(''); }; });
+
+  $('pinDeliver').onclick = onDeliverTap;
+  $('startBtn').onclick = function () { started = true; taps = 0; render(); };
+  $('undoBtn').onclick = function () {
+    if (!lastUndo) return;
+    lastUndo.state = 'todo';
+    if (history.length) history.pop();
+    lastUndo = null; taps = 0;
+    $('toast').className = 'toast';
+    render();
+  };
+  $('legBtn').onclick = function () { legacy = !legacy; taps = 0; render(); };
+  $('offBtn').onclick = function () {
+    offline = !offline;
+    render();
+    if (!offline) {
+      // queued deliveries sync in order when the connection returns
+      stops.filter(function (s) { return s.state === 'pending'; }).forEach(function (s, i) {
+        setTimeout(function () { if (s.state === 'pending') { s.state = 'delivered'; render(); } }, 500 + i * 400);
+      });
+    }
+  };
+
+  render();
+})();
+</script>
+</body>
+</html>

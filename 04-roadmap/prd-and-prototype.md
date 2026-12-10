@@ -13,5 +13,5 @@
 - **One thing your PRD makes explicit that a vague brief would have missed:** What "delivered" does offline or on weak signal: an optimistic local completion, a sync queue and a visible status. It also defines one-tap misfire protection (undo), which a vague brief would miss.
 
 ## Prompt-to-prototype sprint
-- **Where the prototype revealed a gap in your PRD logic (what you updated):** Draft (inferred, replace with your lab result): _(add what your prototype revealed)_ Example: an accidental one-tap needs an undo toast.
-- **Your prototype, as a link or a screenshot:** _(add your prototype or screenshot link)_
+- **Where the prototype revealed a gap in your PRD logic (what you updated):** The prototype showed: (1) pinned Mark Delivered needs a defined disabled state before Start Route; (2) undo behaves differently for queued vs already synced deliveries, so syncing should wait until the undo window closes; (3) a double tap must never skip a stop; (4) the undo toast must not cover the next stop card. All added to the [PRD](prd.md).
+- **Your prototype, as a link or a screenshot:** [prototype/index.html](prototype/index.html) (screenshots: ![Home](prototype/screenshot-home.png) ![Offline](prototype/screenshot-offline.png))
