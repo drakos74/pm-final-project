@@ -5,13 +5,13 @@
 > It deepens the top feature from your `roadmap-prd-prototype.md`.
 
 ## Pick & scope with MoSCoW
-- **The "Now" feature you are scoping (name and one-line core description):** _(not filled in)_
-- **Your finalized Must-Haves (after overriding the AI):** _(not filled in)_
-- **What you demoted from Must to Should or Won't, and why:** _(not filled in)_
+- **The "Now" feature you are scoping (name and one-line core description):** B4-lite, One-Tap Mark Delivered: Start Route and Mark Delivered one tap from a configurable home screen, cutting 3 taps/3 screens to 1 (BUG-2055, BUG-2079).
+- **Your finalized Must-Haves (after overriding the AI):** Single-tap Mark Delivered from the stop card; Start Route and Mark Delivered pinned on the home screen; offline-safe completion queued and synced (guardrail); instant confirmation state.
+- **What you demoted from Must to Should or Won't, and why:** Should: B6 push alerts (a separate Now item, not part of this feature's PRD); configurable home beyond a fixed pin order; undo of delivered; photo capture inside the one-tap flow (the upload retry queue stays separate). Won't: analytics, ETA and reports, which no frontline interview supports.
 
 ## Generate your Simplified PRD
-- **One thing your PRD makes explicit that a vague brief would have missed:** _(not filled in)_
+- **One thing your PRD makes explicit that a vague brief would have missed:** What "delivered" does offline or on weak signal: an optimistic local completion, a sync queue and a visible status. It also defines one-tap misfire protection (undo), which a vague brief would miss.
 
 ## Prompt-to-prototype sprint
-- **Where the prototype revealed a gap in your PRD logic (what you updated):** _(not filled in)_
-- **Your prototype, as a link or a screenshot:** _(not filled in)_
+- **Where the prototype revealed a gap in your PRD logic (what you updated):** Draft (inferred, replace with your lab result): _(add what your prototype revealed)_ Example: an accidental one-tap needs an undo toast.
+- **Your prototype, as a link or a screenshot:** _(add your prototype or screenshot link)_
