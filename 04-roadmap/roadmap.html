@@ -63,11 +63,11 @@
   .quad-wrap { display: grid; grid-template-columns: 28px 1fr; gap: 6px; max-width: 760px; }
   .y-axis { writing-mode: vertical-rl; transform: rotate(180deg); text-align: center; font-size: 12px; color: var(--muted); }
   .quad { position: relative; height: 460px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
-  .q { position: absolute; width: 50%; height: 50%; font-size: 12px; font-weight: 700; padding: 8px 10px; color: var(--muted); }
-  .q.tl { left: 0; top: 0; background: rgba(22,163,106,.07); }
-  .q.tr { left: 50%; top: 0; background: rgba(36,87,230,.06); }
-  .q.bl { left: 0; top: 50%; background: rgba(138,148,168,.07); }
-  .q.br { left: 50%; top: 50%; background: rgba(214,69,61,.06); }
+  .q { position: absolute; font-size: 12px; font-weight: 700; padding: 8px 10px; color: var(--muted); }
+  .q.tl { left: 0; top: 0; width: 60%; height: 40%; background: rgba(22,163,106,.07); }
+  .q.tr { left: 60%; top: 0; width: 40%; height: 40%; background: rgba(36,87,230,.06); }
+  .q.bl { left: 0; top: 40%; width: 60%; height: 60%; background: rgba(138,148,168,.07); }
+  .q.br { left: 60%; top: 40%; width: 40%; height: 60%; background: rgba(214,69,61,.06); }
   .dot { position: absolute; transform: translate(-50%, 50%); background: var(--brand); color: #fff; font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 99px; box-shadow: 0 1px 3px rgba(0,0,0,.2); cursor: default; white-space: nowrap; }
   .dot.now { background: var(--now); }
   .dot.cut { background: var(--cut); }
@@ -232,7 +232,7 @@
     el.className = 'dot ' + p[3];
     el.textContent = p[0];
     el.title = p[0] + ': value ' + p[1] + ', effort ' + p[2];
-    el.style.left = ((p[2] - 0.5) / 4) * 100 + '%';
+    el.style.left = ((p[2] - 0.5) / 5) * 100 + '%';
     el.style.bottom = ((p[1] - 0.5) / 5 * 100) + '%';
     q.appendChild(el);
   });

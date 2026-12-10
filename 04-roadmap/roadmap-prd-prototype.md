@@ -38,7 +38,9 @@ Effort vs Value scoring of the Velocity backlog (AI, Senior PM prompt):
 ## Generate your interactive roadmap
 - **Your "Now" lane: the 2 to 3 quick wins you will build first:** B6 Driver Alert Notifications and B4-lite (one-tap Mark Delivered + Start Route on a configurable home); B1 only if capacity allows.
 - **What you cut, and the "no" you are protecting the scope from:** Cut: B2, B7, B8, B9. The protected "no": any new buttons on the core driver flow.
-- **Prototype or roadmap screenshot link:** _(add your prototype or roadmap screenshot link)_
+- **Prototype or roadmap screenshot link:** [Roadmap screenshot](roadmap-screenshot.png) (source: [roadmap.html](roadmap.html))
+
+  ![Roadmap screenshot](roadmap-screenshot.png)
 
 ## Roadmap
 All dates are proposed. 4-week pilot starting Mon 2026-12-14 with 3 accounts. Team: 2 engineers, 1 designer, 1 CS lead.
