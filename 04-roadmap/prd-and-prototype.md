@@ -6,8 +6,8 @@
 
 ## Pick & scope with MoSCoW
 - **The "Now" feature you are scoping (name and one-line core description):** B4-lite, One-Tap Mark Delivered: Start Route and Mark Delivered one tap from a configurable home screen, cutting 3 taps/3 screens to 1 (BUG-2055, BUG-2079).
-- **Your finalized Must-Haves (after overriding the AI):** Single-tap Mark Delivered from the stop card; Start Route and Mark Delivered pinned on the home screen; offline-safe completion queued and synced (guardrail); instant confirmation state.
-- **What you demoted from Must to Should or Won't, and why:** Should: B6 push alerts (a separate Now item, not part of this feature's PRD); configurable home beyond a fixed pin order; undo of delivered; photo capture inside the one-tap flow (the upload retry queue stays separate). Won't: analytics, ETA and reports, which no frontline interview supports.
+- **Your finalized Must-Haves (after overriding the AI):** Single-tap Mark Delivered from the stop card; instant confirmation state; offline-safe completion queued and synced (guardrail). See the full [PRD](prd.md).
+- **What you demoted from Must to Should or Won't, and why:** Should: undo of delivered (misfire protection; removing it still allows a one-tap delivery), Start Route pinned on the home screen, Mark Delivered shortcut pinned on the home screen (they address BUG-2079, not the moment of misery). Could: configurable home order beyond a fixed pin order. Won't: B6 push alerts (a separate Now item), photo capture in the one-tap flow (upload retry queue stays separate), analytics, ETA and reports, which no frontline interview supports.
 
 ## Generate your Simplified PRD
 - **One thing your PRD makes explicit that a vague brief would have missed:** What "delivered" does offline or on weak signal: an optimistic local completion, a sync queue and a visible status. It also defines one-tap misfire protection (undo), which a vague brief would miss.
